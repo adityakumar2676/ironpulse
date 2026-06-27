@@ -1,0 +1,214 @@
+/* ==========================================================================
+   RESPONSIVE.CSS — Global responsive overrides
+   Breakpoints used:
+     360px  — small mobile safety
+     480px  — large mobile
+     640px  — tablet (sm)
+     768px  — tablet (md)
+     1024px — desktop (lg)
+     1280px — wide desktop (xl)
+   Do not duplicate rules already in components.css
+   ========================================================================== */
+
+/* ==========================================================================
+   360px — Small mobile safety net
+   ========================================================================== */
+@media (max-width: 360px) {
+    /* Tighten container padding on very narrow screens */
+    .container,
+    .navbar__inner,
+    .hero__inner,
+    .footer-inner,
+    .footer-bottom {
+        padding-inline: var(--space-4);
+    }
+
+    /* Prevent hero title overflow on small phones */
+    .hero__title {
+        font-size: clamp(2.25rem, 10vw, 3rem);
+    }
+
+    /* Stack hero actions vertically */
+    .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Pricing card body padding reduction */
+    .pricing-card__body {
+        padding: var(--space-6);
+    }
+
+    /* Contact info panel padding reduction */
+    .contact-info {
+        padding: var(--space-6);
+    }
+
+    /* Testimonial card padding reduction */
+    .testimonial-card {
+        padding: var(--space-6);
+    }
+}
+
+/* ==========================================================================
+   480px — Large mobile
+   ========================================================================== */
+@media (min-width: 480px) {
+    /* Hero actions back to row — enough space at 480px */
+    .hero__actions {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    /* Pricing: 2-col at 480px instead of jumping straight to 3-col at 768px */
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Popular card elevation doesn't work well in 2-col — keep flat */
+    .pricing-card--popular {
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   640px — Tablet (sm)
+   Already handled in components.css:
+     hero__meta 4-col, programs 2-col, testimonials 2-col, footer-bottom row
+   Only additions below.
+   ========================================================================== */
+@media (min-width: 640px) {
+    /* Trainers: move from 2-col to 3-col at 640px before jumping to 4 at 1024px */
+    .trainer__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Contact form submit button — no need to stretch at this width */
+    .contact-form .btn {
+        align-self: flex-start;
+    }
+}
+
+/* ==========================================================================
+   768px — Tablet (md)
+   Already handled in components.css:
+     navbar desktop, pricing 3-col
+   Only additions below.
+   ========================================================================== */
+@media (min-width: 768px) {
+    /* Pricing: restore popular card elevation now that 3-col has room */
+    .pricing-card--popular {
+        transform: translateY(-8px);
+    }
+
+    .pricing-card--popular:hover {
+        transform: translateY(-12px);
+    }
+
+    /* Hero content max-width loosens slightly on tablet */
+    .hero__content {
+        max-width: 600px;
+    }
+
+    /* Testimonial cards min-height for visual consistency across a row */
+    .testimonial-card {
+        min-height: 220px;
+    }
+}
+
+/* ==========================================================================
+   1024px — Desktop (lg)
+   Already handled in components.css:
+     hero gap, programs 3-col, trainers 4-col, testimonials 3-col,
+     contact 2-col, footer 4-col
+   Only additions below.
+   ========================================================================== */
+@media (min-width: 1024px) {
+    /* Hero: left-align content, let it breathe on wide screens */
+    .hero__inner {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Restore full hero content width cap */
+    .hero__content {
+        max-width: 720px;
+    }
+
+    /* Programs image height already set in components.css — no addition needed */
+
+    /* Footer brand tagline can breathe more on desktop */
+    .footer-tagline {
+        max-width: 280px;
+    }
+}
+
+/* ==========================================================================
+   1280px — Wide desktop (xl)
+   ========================================================================== */
+@media (min-width: 1280px) {
+    /* Slightly wider container padding for large screens */
+    .container,
+    .navbar__inner,
+    .footer-inner,
+    .footer-bottom {
+        padding-inline: var(--space-8);
+    }
+
+    /* Hero content can expand further on XL */
+    .hero__content {
+        max-width: 800px;
+    }
+
+    /* Programs grid image height bump on XL */
+    .program-card__image {
+        height: 260px;
+    }
+}
+
+/* ==========================================================================
+   Touch device utilities
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) {
+    /* Ensure all interactive elements meet 44px minimum touch target */
+    .navbar__hamburger {
+        width: 44px;
+        height: 44px;
+    }
+
+    .testimonials-dot {
+        width: 12px;
+        height: 12px;
+        padding: var(--space-2);
+    }
+
+    .testimonials-dot.active {
+        width: 24px;
+    }
+
+    .social-link {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Remove hover-only transforms on touch — they get stuck */
+    .program-card:hover,
+    .trainer-card:hover,
+    .pricing-card:hover {
+        transform: none;
+    }
+
+    .pricing-card--popular:hover {
+        transform: translateY(-8px);
+    }
+
+    .program-card:hover .program-card__image,
+    .trainer-card:hover .trainer-card__image {
+        transform: none;
+    }
+}
